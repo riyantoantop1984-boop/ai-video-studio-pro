@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c"><title>AI Video Studio Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e16;--panel:#151a27;--line:#293247;--muted:#9aa6bd;--accent:#8b7cff;--cyan:#5de1d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25204a 0,transparent 34%),var(--bg);color:#f6f7fb;font:15px system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-size:23px}.sub{color:var(--muted);font-size:13px}.panel{background:#151a27eF;border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 14px 40px #0003}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 13px}.drop{border:1.5px dashed #58627b;border-radius:16px;padding:22px;text-align:center;background:#101522}.drop input{max-width:100%;margin-top:14px}img{max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:12px}label{display:block;font-weight:600;margin:13px 0 7px}textarea,select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:#0e1320;color:#fff;padding:13px;font:inherit}textarea{min-height:125px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,var(--accent),#5a9dff);color:white;font-weight:750;font-size:16px;margin-top:14px}.note{font-size:13px;line-height:1.55;color:var(--muted)}.status{padding:12px;border-radius:12px;background:#211f39;color:#d8d2ff;font-size:13px;margin-top:12px}.tag{display:inline-block;background:#24233d;color:#c8c1ff;border-radius:30px;padding:5px 9px;font-size:11px;margin-bottom:9px}
+@media(max-width:480px){main{padding:18px 12px 36px}.panel{padding:15px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header class="top"><div class="logo">✦</div><div><h1>AI VIDEO STUDIO PRO</h1><div class="sub">Studio video AI pribadi • dibuat untuk HP</div></div></header>
+<div class="panel"><span class="tag">IMAGE TO VIDEO</span><h2>1. Unggah gambar karakter</h2><div class="drop">🖼️<br><b>Pilih foto dari galeri</b><div class="sub">Gunakan gambar referensi yang jelas agar karakter lebih konsisten.<br><input id="photo" type="file" accept="image/*"></div><img id="preview" hidden alt="Pratinjau gambar"></div>
+<label for="prompt">2. Ceritakan adegan video</label><textarea id="prompt" placeholder="Contoh: Kucing oren mengendarai motor merah, gorila duduk di belakang dan panik saat motor melaju..."></textarea>
+<div class="grid"><div><label for="duration">Durasi</label><select id="duration"><option value="5">5 detik</option><option value="8">8 detik</option><option value="10">10 detik</option></select></div><div><label for="ratio">Rasio video</label><select id="ratio"><option value="9:16">9:16 • TikTok/Reels</option><option value="16:9">16:9 • YouTube</option><option value="1:1">1:1 • Kotak</option></select></div></div>
+<label for="style">Gaya visual</label><select id="style"><option>Fotorealistis seperti rekaman kamera HP</option><option>Film sinematik realistis</option><option>Komedi realistis</option></select>
+<button class="btn" id="generate">✦ Siapkan video AI</button><div id="status" class="status" hidden></div></div>
+<div class="panel"><h2>Mesin video</h2><p class="note">Tampilan awal aplikasi sudah siap. Untuk benar-benar menghasilkan video, aplikasi perlu dihubungkan ke API video seperti Google Veo melalui server aman. API key tidak boleh dimasukkan ke halaman ini atau repository publik. Belum ada video yang dibuat oleh tombol di versi awal ini.</p><p class="note">Langkah berikutnya: siapkan server backend dan API key secara rahasia, lalu hubungkan tombol pembuatan video.</p></div>
+<footer class="sub">AI Video Studio Pro • Versi awal</footer>
+</main><script>
+const file=document.getElementById('photo'),preview=document.getElementById('preview'),status=document.getElementById('status');
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.hidden=false;});
+document.getElementById('generate').addEventListener('click',()=>{if(!file.files.length){status.textContent='Pilih gambar terlebih dahulu.';}else if(!document.getElementById('prompt').value.trim()){status.textContent='Tulis cerita video terlebih dahulu.';}else{status.textContent='Gambar dan prompt siap. Mesin video belum tersambung; backend dan API key aman perlu dipasang terlebih dahulu.';}status.hidden=false;});
+</script></body></html>
